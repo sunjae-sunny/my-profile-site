@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>윤선재 - 전력변환 임베디드 소프트웨어 개발자</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%);
+            color: #e2e8f0;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #4ade80 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glow-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .glow-card:hover {
+            border-color: rgba(56, 189, 248, 0.6);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .tech-badge {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.8);
+            transform: scale(1.05);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease-out;
+        }
+
+        .nav-glass {
+            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.7);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        .nav-glass.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8 0%, #4ade80 100%);
+            color: #0f172a;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid #38bdf8;
+            color: #38bdf8;
+            background: transparent;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(56, 189, 248, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            color: #38bdf8;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            transition: all 0.4s ease;
+        }
+
+        .skill-card:hover::before {
+            top: -30%;
+            right: -30%;
+        }
+
+        .skill-card.cyan {
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .skill-card.cyan:hover {
+            border-color: rgba(56, 189, 248, 0.8);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3), inset 0 0 20px rgba(56, 189, 248, 0.1);
+        }
+
+        .skill-card.green {
+            border-color: rgba(74, 222, 128, 0.3);
+        }
+
+        .skill-card.green:hover {
+            border-color: rgba(74, 222, 128, 0.8);
+            box-shadow: 0 0 30px rgba(74, 222, 128, 0.3), inset 0 0 20px rgba(74, 222, 128, 0.1);
+        }
+
+        .skill-card.blue {
+            border-color: rgba(96, 165, 250, 0.3);
+        }
+
+        .skill-card.blue:hover {
+            border-color: rgba(96, 165, 250, 0.8);
+            box-shadow: 0 0 30px rgba(96, 165, 250, 0.3), inset 0 0 20px rgba(96, 165, 250, 0.1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 2;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100">
+    <!-- Navigation -->
+    <nav class="nav-glass fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#home" class="text-2xl font-bold gradient-text">YSJ</a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex gap-8">
+                    <a href="#about" class="hover:text-cyan-400 transition">소개</a>
+                    <a href="#skills" class="hover:text-cyan-400 transition">기술스택</a>
+                    <a href="#projects" class="hover:text-cyan-400 transition">프로젝트</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition">연락처</a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="menuToggle" class="md:hidden text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden pb-4">
+                <a href="#about" class="block py-2 hover:text-cyan-400">소개</a>
+                <a href="#skills" class="block py-2 hover:text-cyan-400">기술스택</a>
+                <a href="#projects" class="block py-2 hover:text-cyan-400">프로젝트</a>
+                <a href="#contact" class="block py-2 hover:text-cyan-400">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 px-4">
+        <div class="text-center max-w-4xl">
+            <h2 class="text-3xl md:text-4xl text-cyan-400 mb-4">전력변환 임베디드 소프트웨어 개발자</h2>
+            <p class="text-lg md:text-xl text-slate-300 mb-12 leading-relaxed">
+                15년의 경험으로 신재생·EV 전력 시스템을 움직입니다<br>
+                <span class="text-sm text-slate-400">계통연계형 인버터, ESS, UPS, EV 충전기 제어 전문</span>
+            </p>
+            <div class="flex gap-4 justify-center flex-wrap">
+                <button onclick="document.getElementById('projects').scrollIntoView();" class="btn-primary px-8 py-3 rounded-lg">
+                    포트폴리오 보기
+                </button>
+                <button onclick="document.getElementById('contact').scrollIntoView();" class="btn-secondary px-8 py-3 rounded-lg">
+                    연락하기
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-4 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center">소개</h2>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center">
+                    <div class="text-center">
+                        <div class="w-40 h-40 bg-gradient-to-br from-cyan-400 to-green-400 rounded-lg opacity-20 flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-microchip text-5xl opacity-50"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-2">윤선재</h3>
+                        <p class="text-cyan-400 font-semibold">전력변환 임베디드 소프트웨어 개발자</p>
+                        <p class="text-slate-400 text-sm mt-2">15년차</p>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-lg text-slate-300 mb-8 leading-relaxed">
+                        신재생에너지와 전기차 산업의 핵심인 전력변환 기술의 임베디드 소프트웨어 개발에 15년을 쏟아왔습니다.
+                        계통연계형 인버터부터 EV 충전기까지, 전력 시스템의 두뇌 역할을 하는 제어 알고리즘을 설계하고 구현합니다.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="glow-card bg-slate-800 p-6 rounded-lg text-center">
+                            <p class="text-3xl font-bold gradient-text">15+</p>
+                            <p class="text-sm text-slate-400 mt-2">년 경력</p>
+                        </div>
+                        <div class="glow-card bg-slate-800 p-6 rounded-lg text-center">
+                            <p class="text-3xl font-bold gradient-text">5+</p>
+                            <p class="text-sm text-slate-400 mt-2">주요 기술분야</p>
+                        </div>
+                        <div class="glow-card bg-slate-800 p-6 rounded-lg text-center">
+                            <p class="text-3xl font-bold gradient-text">∞</p>
+                            <p class="text-sm text-slate-400 mt-2">열정</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="skills" class="py-24 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center">기술스택</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Power Conversion Systems -->
+                <div class="skill-card cyan p-8 rounded-2xl relative">
+                    <div class="relative z-10">
+                        <div class="skill-icon text-cyan-400">
+                            <i class="fas fa-zap"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cyan-400 mb-6">전력변환 시스템</h3>
+                        <div class="space-y-2">
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">계통연계형 인버터</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">태양광 인버터</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">ESS 제어</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">UPS 병렬제어</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">EV OBC</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">EV LDC</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Development Areas -->
+                <div class="skill-card green p-8 rounded-2xl relative">
+                    <div class="relative z-10">
+                        <div class="skill-icon text-green-400">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-green-400 mb-6">개발 영역</h3>
+                        <div class="space-y-2">
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">전력변환 제어 알고리즘</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">MPPT 제어</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">계통 동기화</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">진단/시퀀스</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">통신 프로토콜</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">협조제어</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages & Tools -->
+                <div class="skill-card blue p-8 rounded-2xl relative">
+                    <div class="relative z-10">
+                        <div class="skill-icon text-blue-400">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-400 mb-6">언어 & 도구</h3>
+                        <div class="space-y-2">
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">C 언어</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">VHDL</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">Verilog</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">임베디드 시스템</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">DSP</div>
+                            <div class="tech-badge px-3 py-2 rounded-lg text-sm">FPGA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-4 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center">프로젝트</h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="glow-card bg-slate-800 p-8 rounded-lg fade-in">
+                    <i class="fas fa-sun project-icon"></i>
+                    <h3 class="text-xl font-bold mb-3">태양광 계통연계형 인버터 제어 소프트웨어</h3>
+                    <p class="text-slate-400 mb-4">
+                        MPPT 제어, 계통 동기화, 고조파 저감 기능을 포함한 태양광 인버터 제어 알고리즘 개발
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-cyan-400/20 text-cyan-300 px-3 py-1 rounded">C</span>
+                        <span class="text-xs bg-cyan-400/20 text-cyan-300 px-3 py-1 rounded">DSP</span>
+                        <span class="text-xs bg-cyan-400/20 text-cyan-300 px-3 py-1 rounded">제어알고리즘</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glow-card bg-slate-800 p-8 rounded-lg fade-in">
+                    <i class="fas fa-battery-full project-icon"></i>
+                    <h3 class="text-xl font-bold mb-3">ESS 계통연계형 인버터 제어 소프트웨어</h3>
+                    <p class="text-slate-400 mb-4">
+                        충방전 제어, 계통 안정화, BMS 연동 기능을 갖춘 에너지 저장 시스템 인버터 개발
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-green-400/20 text-green-300 px-3 py-1 rounded">C</span>
+                        <span class="text-xs bg-green-400/20 text-green-300 px-3 py-1 rounded">FPGA</span>
+                        <span class="text-xs bg-green-400/20 text-green-300 px-3 py-1 rounded">BMS 통신</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glow-card bg-slate-800 p-8 rounded-lg fade-in">
+                    <i class="fas fa-server project-icon"></i>
+                    <h3 class="text-xl font-bold mb-3">대용량 UPS 병렬제어 소프트웨어</h3>
+                    <p class="text-slate-400 mb-4">
+                        병렬 인버터 동기제어 및 부하 공유 알고리즘을 통한 고신뢰성 전원 공급 시스템 개발
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-blue-400/20 text-blue-300 px-3 py-1 rounded">C</span>
+                        <span class="text-xs bg-blue-400/20 text-blue-300 px-3 py-1 rounded">동기제어</span>
+                        <span class="text-xs bg-blue-400/20 text-blue-300 px-3 py-1 rounded">병렬제어</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="glow-card bg-slate-800 p-8 rounded-lg fade-in">
+                    <i class="fas fa-car project-icon"></i>
+                    <h3 class="text-xl font-bold mb-3">EV OBC 제어기 개발</h3>
+                    <p class="text-slate-400 mb-4">
+                        차량 탑재 충전기 제어, 진단, 시퀀스, 통신, LDC 협조제어 기능 통합 개발
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-purple-400/20 text-purple-300 px-3 py-1 rounded">C</span>
+                        <span class="text-xs bg-purple-400/20 text-purple-300 px-3 py-1 rounded">OBC</span>
+                        <span class="text-xs bg-purple-400/20 text-purple-300 px-3 py-1 rounded">CAN 통신</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center">연락처</h2>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">직접 연락</h3>
+                        <a href="mailto:xxx@xxxx.com" class="flex items-center gap-3 text-lg hover:text-cyan-400 transition">
+                            <i class="fas fa-envelope text-cyan-400 text-2xl"></i>
+                            <span>xxx@xxxx.com</span>
+                        </a>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">소셜 네트워크</h3>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-cyan-400 hover:text-slate-900 transition">
+                                <i class="fab fa-github text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-cyan-400 hover:text-slate-900 transition">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <form id="contactForm" class="space-y-4">
+                        <input type="text" placeholder="이름" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                        <input type="email" placeholder="이메일" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                        <textarea placeholder="메시지" rows="4" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+                        <button type="submit" class="btn-primary w-full px-6 py-3 rounded-lg">
+                            메시지 전송
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center text-slate-500">
+            <p>&copy; 2026 윤선재. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation glassmorphism effect
+        const nav = document.querySelector('.nav-glass');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Scroll animation (fade-in)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('감사합니다! 메시지를 받았습니다.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
